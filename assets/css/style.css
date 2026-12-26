@@ -42,63 +42,6 @@ body{
 }
 /*Nav*/
 
-/*Main*/
-main{
-    width: 95%!important;
-}
-/*Main*/
-
-/*Header*/
-header{
-    top: 0;
-}
-header img{
-    border: .125rem dashed var(--secondary);
-}
-header .img{
-    height: 35rem;
-    background-color: var(--secondary);
-    top: 0;
-    left: 2px;
-    clip-path: polygon( 0% 0%, 100% 0%, 100% 100%, 0% calc(100% - 5em));
-    border-width: 0 .85rem 0;
-    border-color: var(--white);
-    border-style: solid;
-}
-header .img::before{
-    background-color: rgba(var(--black), .55);
-    content: '';
-    display: block;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-}
-header .img div{
-    bottom: 12%;
-}
-/*Header*/
-
-/*Contenido*/
-#contenido{
-    scroll-behavior: smooth;
-    height: calc(100vh - 14.2rem);
-    overflow-x: hidden;
-    overflow-y: auto;
-}
-#contenido h2{
-    border-bottom: .063rem dashed var(--secondary);
-    top: -1px;
-    z-index: 1;
-}
-#contenido ul li i{
-    font-size: 1rem;
-    position: relative;
-    bottom: 2px;
-}
-/*Contenido*/
-
 /*About me*/
 #about-me{
     margin: 0 -1rem;
@@ -145,7 +88,5 @@ header .img div{
 
 /*Media*/
 @media screen and (min-width:768px) {
-    body{
-        overflow-y: hidden;
-    }
+
 }
