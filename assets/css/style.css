@@ -1,92 +1,171 @@
-:root{
-  --primary: rgb(225, 219, 207);
-  --secondary: rgb(131, 0, 0);
-  --text: #121212;
-  --white:#ffffff;
-  --black: 0, 0, 0;
+:root {
+    --primary: #111827;
+    --secondary: #4B5563;
+    --accent: #1D4ED8;
+    --text: #121212;
+    --white: #ffffff;
+    --black: 0, 0, 0;
 }
 
 /* Scroll */
 ::-webkit-scrollbar {
     width: 0.313rem;
 }
-  
+
 /* Track */
 ::-webkit-scrollbar-track {
     background: var(--primary);
 }
-  
+
 /* Handle */
 ::-webkit-scrollbar-thumb {
     background: var(--secondary);
 }
+
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
     background: var(--text);
 }
-/*Scroll*/
-body{
-    background-image: url(../img/cubes.png);
-}
 
-/*Nav*/
-.navbar div.container-fluid{
-    box-shadow: 2px 0 0 var(--white) inset;
+main{
+    border-top:10px solid var(--accent);
 }
-.navbar-light .navbar-nav .nav-link.active{
-    font-weight: bold;
-}
-.navbar-light .navbar-nav .nav-link.active,
-.navbar-light .navbar-nav .nav-link:hover{
-    color: var(--secondary);
-}
-/*Nav*/
-
-/*About me*/
-#about-me{
-    margin: 0 -1rem;
-}
-/*About me*/
 
 /*Portafolio*/
-#portafolio .btn{
-    background-color: var(--secondary);
-    color: var(--white);
+#portafolio {
+    background-color: var(--accent);
 }
-#portafolio .card .card-text{
+
+#portafolio .card .card-text {
     min-height: 110px;
 }
-#portafolio .btn:hover{
+
+#portafolio .btn:hover {
     color: var(--text);
     background-color: transparent;
     border-color: var(--secondary);
 }
+
 /*Portafolio*/
 
-/*Habilidades*/
-.custom-progress{
-    height: .5rem;
-}
-/*Habilidades*/
-
 /*Utilities*/
-.bg-custom-primary{
+.bg-custom-primary {
     background-color: var(--primary);
 }
-.bg-custom-secondary{
+
+.bg-custom-secondary {
     background-color: var(--secondary);
 }
-.fw-medium{
+
+.fw-medium {
     font-weight: 500;
 }
-.text-color{
+
+.text-color {
     color: var(--text);
 }
-.title{
+
+.title {
     box-shadow: 0.313rem 0 0 var(--secondary) inset;
 }
 
+.custom-link {
+    color: var(--white);
+
+    &:hover {
+        color: var(--primary);
+        text-decoration: none;
+    }
+
+    &:active {
+        outline: 2px dotted var(--primary);
+    }
+}
+
+.btn-dark{
+    svg{
+        fill: var(--white);
+    }
+}
+
+.btn-outline-dark{
+    &:hover{
+        svg{
+            fill: var(--white);
+        }
+    }
+}
+
+/* swiper */
+.swiper {
+    width: 100%;
+
+    .swiper-slide {
+        width: 600px;
+        min-height: 540px;
+        color: var(--white);
+        display: flex;
+        flex-direction: column;
+        /*justify-content: center;*/
+
+        .content-img-portfolio {
+            border-radius: .4rem;
+            border: 1px solid var(--primary);
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+
+            &::after {
+                content: "";
+                display: block;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(to bottom,
+                        rgba(0, 0, 0, 0) 40%,
+                        rgba(0, 0, 0, 0.8) 75%,
+                        var(--primary) 100%);
+            }
+
+            h3 {
+                position: absolute;
+                bottom: 1.2rem;
+                left: 1.2rem;
+                z-index: 1;
+            }
+        }
+    }
+}
+
+/* swiper */
+
 /*Media*/
 @media screen and (min-width:768px) {
+    .swiper {
+        .swiper-slide {
+            .content-img-portfolio {
+                &::after {
+                    border-top: 11rem solid transparent;
+                    border-bottom: 0rem solid transparent;
+                    border-left: 50rem solid var(--primary);
+                    width: 0;
+                    height: 0;
+                    background: transparent;
+                }
+            }
+        }
+    }
+
+    #cv{
+        ul{
+            a{
+                text-wrap: nowrap;
+            }
+        }
+    }
 
 }
